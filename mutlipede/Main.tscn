@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cullxipqxsibe"]
+
+[ext_resource type="PackedScene" uid="uid://bwndj60vt33mj" path="res://Scenes/centipede_segment.tscn" id="1_glv2v"]
+
+[node name="Base" type="Node2D" unique_id=783479072]
+
+[node name="Centipede Segment" parent="." unique_id=1230728982 instance=ExtResource("1_glv2v")]
+position = Vector2(244, 231)
