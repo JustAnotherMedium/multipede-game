@@ -7,44 +7,126 @@ public partial class CentipedeSegment : StaticBody2D
 	[Export]
 	CentipedeSegment front; // The segment that is being followed, null if this is the head
 
-	private Vector2 followPos; // Stores the position that the following segment will reach
-	private Vector2 turnPoint; // Stores the position that this segment started a turn at
-	/*private Dir turnDir;
-	private bool turnFollow; this turning logic is hard to think about
-	*/
+	private float turn_Y; // the y coordinate at which this body turned downwards to upwards
 
-	private const float SPEED = 8; // This will be kept somewhere else later
+	// State machine
+	[Export]
+	private bool isHead = false;
+	private bool isDown = true;
+	private bool isLeft = false;
+	private Vector2 currentDir; // This will only ever be the Vector2 constants Left, Right, Up, Down
+
+	// Checks
+	private Area2D frontCheck;
+	private Area2D leftCheck;
+	private Area2D rightCheck;
+
+	private const float SPEED = 75; // This will be kept somewhere else later, for changing speeds
+	private const float MIN_VERT_TRAVEL = 18; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
+
+	Polygon2D headDeco; // This will be replaced with actual sprites later
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		SetDir(Vector2.Right);
+
+		// This will be replaced with actual sprites later
+		headDeco = GetNode<Polygon2D>("MeshInstance2D/Head");
+		headDeco.Visible = isHead;
+
+		frontCheck = GetNode<Area2D>("Front");
+		rightCheck = GetNode<Area2D>("Right");
+		leftCheck = GetNode<Area2D>("Left");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		/*
-			FOLLOW: Every fram will teleport it to the follow pos of the front segment
-
-			HEAD_DOWN: Every frame will move forward by SPEED, if encounters an obstacle it will turn downwards
-
-			HEAD_UP: Same as HEAD_DOWN but it turns up
+			isDown and isLeft govern turning behaviour
+			when facing up or down isLeft is used to turn left or right
+			when facing left or right isDown is used to 
 		*/
+		
+		GlobalPosition += currentDir * Mathf.Floor(SPEED * (float) delta);
+
+		if (currentDir == Vector2.Left || currentDir == Vector2.Right)
+		{
+			if (frontCheck.HasOverlappingAreas())
+			{
+				GD.Print("There is something ahead!");
+				isLeft = !isLeft;
+				if (isDown) SetDir(Vector2.Down);
+				else SetDir(Vector2.Up);
+				turn_Y = GlobalPosition.Y;
+			}
+		}
+		else if (currentDir == Vector2.Up)
+		{
+			if (GlobalPosition.Y <= turn_Y - MIN_VERT_TRAVEL)
+			{
+				if (isLeft && !leftCheck.HasOverlappingAreas())
+				{
+					SetDir(Vector2.Left);
+				}
+				else if (!isLeft && !rightCheck.HasOverlappingAreas())
+				{
+					SetDir(Vector2.Right);
+				}
+			}
+			
+		}
+		else if (currentDir == Vector2.Down)
+		{
+			if (GlobalPosition.Y >= turn_Y + MIN_VERT_TRAVEL) // Down is positive Y in godot
+			{
+				// When facing downward leftCheck is on the right
+				if (isLeft && !rightCheck.HasOverlappingAreas())
+				{
+					SetDir(Vector2.Left);
+				}
+				else if (!isLeft && !leftCheck.HasOverlappingAreas())
+				{
+					SetDir(Vector2.Right);
+				}
+			}
+		}
+		else GD.PrintErr("Invalid direction: ", currentDir); // Just in case
+
+		// This will be replaced with actual sprites later
+		headDeco.Visible = isHead;
+		
 	}
-}
 
+	private void SetDir(Vector2 dir)
+	{
+		currentDir = dir;
 
-public enum Seg_State
-{
-	FOLLOW, // Body state, follow the piece ahead of it
-	HEAD_DOWN, // Head state, when hitting a wall will turn downwards
-	HEAD_UP // Head state, when hitting a wall will turn upwards
-}
+		switch (dir)
+		{
+			// for some reason it doesnt let me just put Vector.Left here
+			case Vector2(-1, 0): // Equivalent to Vector2.Left
+				GlobalRotationDegrees = -180;
+				break;
+			
+			case Vector2(1, 0): // Equivalent to Vector2.Right
+				GlobalRotationDegrees = 0;
+				break;
+			
+			case Vector2(0, -1): // Equivalent to Vector2.Up
+				GlobalRotationDegrees = -90;
+				break;
 
-public enum Dir // Self explanatory, makes specified directions in code more readable
-{
-	LEFT,
-	RIGHT,
-	UP,
-	DOWN
+			case Vector2(0, 1): // Equivalent to Vector2.Down
+				GlobalRotationDegrees = 90;
+				break;
+
+			default:
+				GlobalRotationDegrees = 45; // clearly signals that something went wrong
+				currentDir = Vector2.Zero;
+				break;
+		}
+	}
+
 }

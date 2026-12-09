@@ -2,7 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://bwndj60vt33mj" path="res://Scenes/centipede_segment.tscn" id="1_glv2v"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wose"]
+size = Vector2(36, 261)
+
 [node name="Base" type="Node2D" unique_id=783479072]
 
-[node name="Centipede Segment" parent="." unique_id=1230728982 instance=ExtResource("1_glv2v")]
-position = Vector2(244, 231)
+[node name="Centipede Segment" parent="." unique_id=269138766 instance=ExtResource("1_glv2v")]
+position = Vector2(321, 160)
+isHead = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1366083044]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1073764489]
+position = Vector2(658, 230)
+shape = SubResource("RectangleShape2D_8wose")

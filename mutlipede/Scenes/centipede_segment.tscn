@@ -10,13 +10,13 @@ height = 32.0
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfbqu"]
-size = Vector2(3, 16)
+size = Vector2(2, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8jx7v"]
-size = Vector2(16, 3)
+size = Vector2(16, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5ay0"]
-size = Vector2(16, 3)
+size = Vector2(16, 2)
 
 [node name="Centipede Segment" type="StaticBody2D" unique_id=1230728982]
 script = ExtResource("1_kyket")
@@ -34,6 +34,7 @@ polygon = PackedVector2Array(-3.0000002, -5.9999995, -3.0000002, -8, -3.496911e-
 [node name="Head" type="Polygon2D" parent="MeshInstance2D" unique_id=408251588]
 visible = false
 color = Color(1, 0, 0, 1)
+antialiased = true
 polygon = PackedVector2Array(-3.0000002, -5.9999995, -6, 5.2453663e-07, -6, -5.9999995, -3.059797e-07, -14, 6, -8.000001, 6, -5.2453663e-07, 2.9999998, -6.0000005, -2.6226832e-07, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1894876423]
@@ -42,17 +43,20 @@ shape = SubResource("RectangleShape2D_8wose")
 [node name="Front" type="Area2D" parent="." unique_id=337256996]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Front" unique_id=338924213]
-position = Vector2(9.5, 0)
+position = Vector2(10, 0)
 shape = SubResource("RectangleShape2D_tfbqu")
 
 [node name="Right" type="Area2D" parent="." unique_id=1561669471]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=773795634]
-position = Vector2(0, 9.5)
+position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_8jx7v")
 
 [node name="Left" type="Area2D" parent="." unique_id=835353846]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left" unique_id=1248709057]
-position = Vector2(0, -9.5)
+position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_c5ay0")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=595346642]
+polygon = PackedVector2Array(9, -8, 11, -8, 11, 8, 9, 8)
