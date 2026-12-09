@@ -129,4 +129,6 @@ public partial class CentipedeSegment : StaticBody2D
 		}
 	}
 
+	// TODO: area checker methods to simplfy what counts as solid and not
+
 }
