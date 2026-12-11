@@ -1,18 +1,61 @@
 [gd_scene format=3 uid="uid://cullxipqxsibe"]
 
 [ext_resource type="PackedScene" uid="uid://bwndj60vt33mj" path="res://Scenes/centipede_segment.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://cd40ahak4uosa" path="res://Scenes/blobstacle.tscn" id="2_uu6xs"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wose"]
-size = Vector2(36, 261)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfbqu"]
+size = Vector2(680, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jx7v"]
+size = Vector2(20, 480.25)
 
 [node name="Base" type="Node2D" unique_id=783479072]
 
 [node name="Centipede Segment" parent="." unique_id=269138766 instance=ExtResource("1_glv2v")]
-position = Vector2(321, 160)
+position = Vector2(398, 196)
 isHead = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1366083044]
+[node name="Borders" type="Area2D" parent="." unique_id=329784389]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1073764489]
-position = Vector2(658, 230)
-shape = SubResource("RectangleShape2D_8wose")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders" unique_id=1144848962]
+position = Vector2(320.5, -10)
+shape = SubResource("RectangleShape2D_tfbqu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders" unique_id=1016505788]
+position = Vector2(320, 490)
+shape = SubResource("RectangleShape2D_tfbqu")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Borders" unique_id=1918114971]
+position = Vector2(-10, 240.125)
+shape = SubResource("RectangleShape2D_8jx7v")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders" unique_id=1722140031]
+position = Vector2(650, 240)
+shape = SubResource("RectangleShape2D_8jx7v")
+
+[node name="Blobstacle" parent="." unique_id=850057477 instance=ExtResource("2_uu6xs")]
+position = Vector2(195, 269)
+
+[node name="Blobstacle2" parent="." unique_id=877436601 instance=ExtResource("2_uu6xs")]
+position = Vector2(444, 198)
+
+[node name="Blobstacle3" parent="." unique_id=2117529807 instance=ExtResource("2_uu6xs")]
+position = Vector2(306, 227)
+
+[node name="Blobstacle4" parent="." unique_id=2079480390 instance=ExtResource("2_uu6xs")]
+position = Vector2(376, 275)
+
+[node name="Blobstacle5" parent="." unique_id=874473381 instance=ExtResource("2_uu6xs")]
+position = Vector2(345, 240)
+
+[node name="Blobstacle6" parent="." unique_id=1835826094 instance=ExtResource("2_uu6xs")]
+position = Vector2(379, 309)
+
+[node name="Blobstacle7" parent="." unique_id=1097587906 instance=ExtResource("2_uu6xs")]
+position = Vector2(324, 296)
+
+[node name="Blobstacle8" parent="." unique_id=148984399 instance=ExtResource("2_uu6xs")]
+position = Vector2(380, 351)
+
+[node name="Blobstacle9" parent="." unique_id=546413909 instance=ExtResource("2_uu6xs")]
+position = Vector2(330, 339)

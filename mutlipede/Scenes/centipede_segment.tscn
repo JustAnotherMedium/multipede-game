@@ -18,7 +18,9 @@ size = Vector2(16, 2)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5ay0"]
 size = Vector2(16, 2)
 
-[node name="Centipede Segment" type="StaticBody2D" unique_id=1230728982]
+[node name="Centipede Segment" type="Area2D" unique_id=1265819053]
+collision_layer = 2
+collision_mask = 4
 script = ExtResource("1_kyket")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=576002141]
@@ -41,22 +43,32 @@ polygon = PackedVector2Array(-3.0000002, -5.9999995, -6, 5.2453663e-07, -6, -5.9
 shape = SubResource("RectangleShape2D_8wose")
 
 [node name="Front" type="Area2D" parent="." unique_id=337256996]
+collision_layer = 0
+collision_mask = 9
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Front" unique_id=338924213]
 position = Vector2(10, 0)
 shape = SubResource("RectangleShape2D_tfbqu")
 
 [node name="Right" type="Area2D" parent="." unique_id=1561669471]
+collision_layer = 0
+collision_mask = 9
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=773795634]
 position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_8jx7v")
 
 [node name="Left" type="Area2D" parent="." unique_id=835353846]
+collision_layer = 0
+collision_mask = 9
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left" unique_id=1248709057]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_c5ay0")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=595346642]
+[node name="Debug Hitcheck viewer" type="Polygon2D" parent="." unique_id=595346642]
+visible = false
 polygon = PackedVector2Array(9, -8, 11, -8, 11, 8, 9, 8)

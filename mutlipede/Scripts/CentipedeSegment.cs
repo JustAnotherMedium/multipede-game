@@ -1,8 +1,10 @@
 using Godot;
+using Godot.Collections;
 using System;
+using System.Collections.Generic;
 
 
-public partial class CentipedeSegment : StaticBody2D
+public partial class CentipedeSegment : Area2D
 {
 	[Export]
 	CentipedeSegment front; // The segment that is being followed, null if this is the head
@@ -21,7 +23,7 @@ public partial class CentipedeSegment : StaticBody2D
 	private Area2D leftCheck;
 	private Area2D rightCheck;
 
-	private const float SPEED = 75; // This will be kept somewhere else later, for changing speeds
+	private const float SPEED = 150; // This will be kept somewhere else later, for changing speeds
 	private const float MIN_VERT_TRAVEL = 18; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
 
 	Polygon2D headDeco; // This will be replaced with actual sprites later
@@ -51,6 +53,7 @@ public partial class CentipedeSegment : StaticBody2D
 		
 		GlobalPosition += currentDir * Mathf.Floor(SPEED * (float) delta);
 
+		// Checks if going left or right and hitting a wall, switches horizontal heading and turns up or down
 		if (currentDir == Vector2.Left || currentDir == Vector2.Right)
 		{
 			if (frontCheck.HasOverlappingAreas())
@@ -62,6 +65,8 @@ public partial class CentipedeSegment : StaticBody2D
 				turn_Y = GlobalPosition.Y;
 			}
 		}
+
+		// Checks if going up or down and hitting a wall, turns left or right based on heading
 		else if (currentDir == Vector2.Up)
 		{
 			if (GlobalPosition.Y <= turn_Y - MIN_VERT_TRAVEL)
@@ -76,6 +81,20 @@ public partial class CentipedeSegment : StaticBody2D
 				}
 			}
 			
+			// Screenborders have hitboxes on layer 4
+			// this part checks for that, and turns to make sure the centipede never leaves screen
+			if (frontCheck.HasOverlappingAreas())
+			{
+				Array<Area2D> areas = frontCheck.GetOverlappingAreas();
+				foreach (Area2D a in areas)
+				{
+					if (a.CollisionLayer == 4)
+					{
+						if (isLeft) SetDir(Vector2.Left);
+						else SetDir(Vector2.Right);
+					}
+				}
+			}
 		}
 		else if (currentDir == Vector2.Down)
 		{
@@ -89,6 +108,21 @@ public partial class CentipedeSegment : StaticBody2D
 				else if (!isLeft && !leftCheck.HasOverlappingAreas())
 				{
 					SetDir(Vector2.Right);
+				}
+			}
+
+			// Screenborders have hitboxes on layer 4
+			// this part checks for that, and turns to make sure the centipede never leaves screen
+			if (frontCheck.HasOverlappingAreas())
+			{
+				Array<Area2D> areas = frontCheck.GetOverlappingAreas();
+				foreach (Area2D a in areas)
+				{
+					if (a.CollisionLayer == 4)
+					{
+						if (isLeft) SetDir(Vector2.Left);
+						else SetDir(Vector2.Right);
+					}
 				}
 			}
 		}
@@ -129,6 +163,11 @@ public partial class CentipedeSegment : StaticBody2D
 		}
 	}
 
-	// TODO: area checker methods to simplfy what counts as solid and not
+	private void MatchY()
+	{
+		if(isHead || front == null) return;
+
+		GlobalPosition = new Vector2(GlobalPosition.X, front.GlobalPosition.Y);
+	}
 
 }
