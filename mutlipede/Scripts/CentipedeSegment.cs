@@ -81,15 +81,16 @@ public partial class CentipedeSegment : Area2D
 				}
 			}
 			
-			// Screenborders have hitboxes on layer 4
+			// Screenborders have hitboxes on layer 1
 			// this part checks for that, and turns to make sure the centipede never leaves screen
 			if (frontCheck.HasOverlappingAreas())
 			{
 				Array<Area2D> areas = frontCheck.GetOverlappingAreas();
 				foreach (Area2D a in areas)
 				{
-					if (a.CollisionLayer == 4)
+					if (a.CollisionLayer == 1)
 					{
+						GD.Print("BORDER!");
 						if (isLeft) SetDir(Vector2.Left);
 						else SetDir(Vector2.Right);
 					}
@@ -111,15 +112,16 @@ public partial class CentipedeSegment : Area2D
 				}
 			}
 
-			// Screenborders have hitboxes on layer 4
+			// Screenborders have hitboxes on layer 1
 			// this part checks for that, and turns to make sure the centipede never leaves screen
 			if (frontCheck.HasOverlappingAreas())
 			{
 				Array<Area2D> areas = frontCheck.GetOverlappingAreas();
 				foreach (Area2D a in areas)
 				{
-					if (a.CollisionLayer == 4)
+					if (a.CollisionLayer == 1)
 					{
+						GD.Print("BORDER!");
 						if (isLeft) SetDir(Vector2.Left);
 						else SetDir(Vector2.Right);
 					}
