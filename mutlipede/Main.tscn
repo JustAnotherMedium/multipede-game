@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cullxipqxsibe"]
 
 [ext_resource type="PackedScene" uid="uid://bwndj60vt33mj" path="res://Scenes/centipede_segment.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://dg87w2lnv2jtk" path="res://Scenes/player.tscn" id="1_r0du0"]
 [ext_resource type="PackedScene" uid="uid://cd40ahak4uosa" path="res://Scenes/blobstacle.tscn" id="2_uu6xs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfbqu"]
@@ -10,6 +11,9 @@ size = Vector2(424.5, 20)
 size = Vector2(20, 305)
 
 [node name="Base" type="Node2D" unique_id=783479072]
+
+[node name="Player" parent="." unique_id=1711262065 instance=ExtResource("1_r0du0")]
+position = Vector2(131, 247)
 
 [node name="BordersDetectable" type="Area2D" parent="." unique_id=427711437]
 collision_mask = 31
@@ -37,7 +41,7 @@ position = Vector2(8, 200)
 position = Vector2(76, 39)
 
 [node name="Blobstacle3" parent="." unique_id=2117529807 instance=ExtResource("2_uu6xs")]
-position = Vector2(135, 96)
+position = Vector2(125, 138)
 
 [node name="Blobstacle4" parent="." unique_id=2079480390 instance=ExtResource("2_uu6xs")]
 position = Vector2(8, 264)
