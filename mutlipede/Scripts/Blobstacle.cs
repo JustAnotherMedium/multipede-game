@@ -6,13 +6,17 @@ public partial class Blobstacle : Area2D
 {
 	int health = 3;
 
-	[Export]
-	Array<Node2D> damageStates;
+	Node2D[] damageStates = new Node2D[3];
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		SetProperPos(GlobalPosition);
+
+		for (int i = 1; i <= 3; i++)
+		{
+			damageStates[i - 1] = GetNode<Node2D>(i + " out of 3");
+		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

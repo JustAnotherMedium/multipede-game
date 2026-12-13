@@ -50,8 +50,59 @@ anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="Blobstacle" parent="." unique_id=850057477 instance=ExtResource("2_uu6xs")]
-position = Vector2(114, 177)
-
 [node name="Wave Manager" type="Node" parent="." unique_id=727216348]
 script = ExtResource("5_fos0i")
+
+[node name="Blobstacle2" parent="." unique_id=850057477 instance=ExtResource("2_uu6xs")]
+position = Vector2(25, 34)
+
+[node name="Blobstacle" parent="." unique_id=374841582 instance=ExtResource("2_uu6xs")]
+position = Vector2(114, 177)
+
+[node name="Blobstacle3" parent="." unique_id=860280257 instance=ExtResource("2_uu6xs")]
+position = Vector2(54, 139)
+
+[node name="Blobstacle4" parent="." unique_id=1224965659 instance=ExtResource("2_uu6xs")]
+position = Vector2(149, 16)
+
+[node name="Blobstacle5" parent="." unique_id=1824955302 instance=ExtResource("2_uu6xs")]
+position = Vector2(281, 17)
+
+[node name="Blobstacle6" parent="." unique_id=464302313 instance=ExtResource("2_uu6xs")]
+position = Vector2(51, 99)
+
+[node name="Blobstacle7" parent="." unique_id=1472907493 instance=ExtResource("2_uu6xs")]
+position = Vector2(66, 30)
+
+[node name="Blobstacle8" parent="." unique_id=1991377154 instance=ExtResource("2_uu6xs")]
+position = Vector2(125, 98)
+
+[node name="Blobstacle9" parent="." unique_id=1822359181 instance=ExtResource("2_uu6xs")]
+position = Vector2(212, 65)
+
+[node name="Blobstacle10" parent="." unique_id=1914116484 instance=ExtResource("2_uu6xs")]
+position = Vector2(242, 92)
+
+[node name="Blobstacle11" parent="." unique_id=438259669 instance=ExtResource("2_uu6xs")]
+position = Vector2(331, 235)
+
+[node name="Blobstacle12" parent="." unique_id=616041917 instance=ExtResource("2_uu6xs")]
+position = Vector2(271, 197)
+
+[node name="Blobstacle13" parent="." unique_id=543361728 instance=ExtResource("2_uu6xs")]
+position = Vector2(366, 74)
+
+[node name="Blobstacle14" parent="." unique_id=1996558386 instance=ExtResource("2_uu6xs")]
+position = Vector2(158, 214)
+
+[node name="Blobstacle15" parent="." unique_id=1700582336 instance=ExtResource("2_uu6xs")]
+position = Vector2(268, 157)
+
+[node name="Blobstacle16" parent="." unique_id=696111962 instance=ExtResource("2_uu6xs")]
+position = Vector2(283, 88)
+
+[node name="Blobstacle17" parent="." unique_id=1248927708 instance=ExtResource("2_uu6xs")]
+position = Vector2(342, 156)
+
+[node name="Blobstacle18" parent="." unique_id=1461900828 instance=ExtResource("2_uu6xs")]
+position = Vector2(191, 130)

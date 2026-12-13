@@ -229,6 +229,26 @@ public partial class CentipedeSegment : Area2D
 		}
 	}
 
+	/* // tried fixing some issues here but it caused more bugs
+	private void CorrectX()
+	{
+		if (isHead) return;
+
+		float frontX = front.GetX();
+		if (frontX == -1) return;
+		if (currentDir == Vector2.Right && frontX - GlobalPosition.X != 16)
+		{
+			float difference = 16 - frontX - GlobalPosition.X;
+			GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
+		}
+		else if (currentDir == Vector2.Left && frontX - GlobalPosition.X != -16)
+		{
+			float difference = 16 - frontX - GlobalPosition.X;
+			GlobalPosition = new Vector2(GlobalPosition.X + difference, GlobalPosition.Y);
+		}
+		else return;
+	}*/
+
 	protected float GetY()
 	{
 		// we dont want to do this while turning
