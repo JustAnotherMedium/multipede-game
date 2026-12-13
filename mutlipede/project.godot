@@ -13,14 +13,16 @@ config_version=5
 config/name="mutlipede"
 run/main_scene="uid://cullxipqxsibe"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+run/max_fps=30
 config/icon="res://Assets/icon.svg"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=480
+window/size/viewport_width=384
+window/size/viewport_height=304
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 

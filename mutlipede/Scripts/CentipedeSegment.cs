@@ -22,9 +22,12 @@ public partial class CentipedeSegment : Area2D
 	private Area2D frontCheck;
 	private Area2D leftCheck;
 	private Area2D rightCheck;
+	// Clipping with borders causes many pathfinding issues, this is the fix for that
+	private Vector2 POS_LIMIT_MIN = new Vector2(8, 8);
+	private Vector2 POS_LIMIT_MAX = new Vector2(632, 472);
 
-	private const float SPEED = 150; // This will be kept somewhere else later, for changing speeds
-	private const float MIN_VERT_TRAVEL = 18; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
+	private const float SPEED = 100; // This will be kept somewhere else later, for changing speeds
+	private const float MIN_VERT_TRAVEL = 16; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
 
 	Polygon2D headDeco; // This will be replaced with actual sprites later
 
@@ -42,6 +45,9 @@ public partial class CentipedeSegment : Area2D
 		leftCheck = GetNode<Area2D>("Left");
 	}
 
+	private const int STEPPER_LIMIT = 0;
+	private int stepper = 0;
+
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
@@ -50,19 +56,36 @@ public partial class CentipedeSegment : Area2D
 			when facing up or down isLeft is used to turn left or right
 			when facing left or right isDown is used to 
 		*/
+
+		// Stepper is here to help me debug, it skips executions for STEPPER_LIMIT frames and i can essentially go frame by frame
+		if (stepper < STEPPER_LIMIT) 
+		{ 
+			stepper++;
+			return; 
+		}
+		else { stepper = 0; }
+
 		
 		GlobalPosition += currentDir * Mathf.Floor(SPEED * (float) delta);
+
+		Vector2 newPos = GlobalPosition.Max(POS_LIMIT_MIN);
+		newPos = newPos.Min(POS_LIMIT_MAX);
+		GlobalPosition = newPos;
 
 		// Checks if going left or right and hitting a wall, switches horizontal heading and turns up or down
 		if (currentDir == Vector2.Left || currentDir == Vector2.Right)
 		{
 			if (frontCheck.HasOverlappingAreas())
 			{
-				GD.Print("There is something ahead!");
+				// GD.Print("There is something ahead!");
 				isLeft = !isLeft;
 				if (isDown) SetDir(Vector2.Down);
 				else SetDir(Vector2.Up);
 				turn_Y = GlobalPosition.Y;
+			}
+			else
+			{
+				CorrectX();
 			}
 		}
 
@@ -90,7 +113,8 @@ public partial class CentipedeSegment : Area2D
 				{
 					if (a.CollisionLayer == 1)
 					{
-						GD.Print("BORDER!");
+						// GD.Print("BORDER!");
+						isDown = true;
 						if (isLeft) SetDir(Vector2.Left);
 						else SetDir(Vector2.Right);
 					}
@@ -121,13 +145,15 @@ public partial class CentipedeSegment : Area2D
 				{
 					if (a.CollisionLayer == 1)
 					{
-						GD.Print("BORDER!");
+						// GD.Print("BORDER!");
+						isDown = false;
 						if (isLeft) SetDir(Vector2.Left);
 						else SetDir(Vector2.Right);
 					}
 				}
 			}
 		}
+
 		else GD.PrintErr("Invalid direction: ", currentDir); // Just in case
 
 		// This will be replaced with actual sprites later
@@ -170,6 +196,27 @@ public partial class CentipedeSegment : Area2D
 		if(isHead || front == null) return;
 
 		GlobalPosition = new Vector2(GlobalPosition.X, front.GlobalPosition.Y);
+	}
+
+	private void CorrectX()
+	{
+		if (isHead) { return; }
+
+		float frontX = front.GetX();
+		if (frontX == -1 || Mathf.Abs(frontX - GlobalPosition.X) == 16) { return; }
+		else
+		{
+			float difference = 16 - Mathf.Abs(frontX - GlobalPosition.X);
+			if (currentDir == Vector2.Right) GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
+			else if (currentDir == Vector2.Left) GlobalPosition = new Vector2(GlobalPosition.X + difference, GlobalPosition.Y);
+		}
+	}
+
+	protected float GetX()
+	{
+		// we dont want to do this while turning
+		if (currentDir == Vector2.Up || currentDir == Vector2.Down) { return -1; }
+		return GlobalPosition.X;
 	}
 
 }
