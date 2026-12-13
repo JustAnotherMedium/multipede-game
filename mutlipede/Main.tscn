@@ -58,8 +58,9 @@ position = Vector2(252, 164)
 [node name="Blobstacle9" parent="." unique_id=546413909 instance=ExtResource("2_uu6xs")]
 position = Vector2(203, 160)
 
-[node name="Centipede Segment" parent="." unique_id=269138766 instance=ExtResource("1_glv2v")]
+[node name="Centipede Segment" parent="." unique_id=269138766 node_paths=PackedStringArray("back") instance=ExtResource("1_glv2v")]
 position = Vector2(60, 86)
+back = NodePath("../Centipede Segment2")
 isHead = true
 
 [node name="Centipede Segment2" parent="." unique_id=1150311044 node_paths=PackedStringArray("front") instance=ExtResource("1_glv2v")]

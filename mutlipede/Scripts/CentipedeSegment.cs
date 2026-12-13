@@ -8,6 +8,8 @@ public partial class CentipedeSegment : Area2D
 {
 	[Export]
 	CentipedeSegment front; // The segment that is being followed, null if this is the head
+	[Export]
+	CentipedeSegment back; // the segment following, null if this is the tail
 
 	private float turn_Y; // the y coordinate at which this body turned downwards to upwards
 
@@ -30,6 +32,7 @@ public partial class CentipedeSegment : Area2D
 	private const float MIN_VERT_TRAVEL = 16; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
 
 	Polygon2D headDeco; // This will be replaced with actual sprites later
+	private PackedScene blob = ResourceLoader.Load<PackedScene>("res://Scenes/blobstacle.tscn");
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -156,6 +159,22 @@ public partial class CentipedeSegment : Area2D
 
 		else GD.PrintErr("Invalid direction: ", currentDir); // Just in case
 
+
+		// Check for death
+		Array<Area2D> areas2 = GetOverlappingAreas();
+		foreach (Area2D a in areas2)
+		{
+			if (a.CollisionLayer == 4) // Layer 3 is 4, this is probably because collision layers are stored as bits
+			{
+				Blobstacle b = blob.Instantiate<Blobstacle>();
+				GetParent().AddChild(b);
+				b.GlobalPosition = GlobalPosition;
+
+				back?.FrontDead();
+				QueueFree();
+			}
+		}
+
 		// This will be replaced with actual sprites later
 		headDeco.Visible = isHead;
 		
@@ -219,11 +238,17 @@ public partial class CentipedeSegment : Area2D
 		return GlobalPosition.X;
 	}
 
-	protected void CheckExist() {}
-	// Since QueueFree wont make this reference null this is to check if the front segment exists or has been deleted
-	// Calling this on something that doesnt exist should cause an error, which I will catch
+	// You must carry on my legacy young one
+	protected void FrontDead()
+	{
+		GD.Print("Oh no");
+		isHead = true;
 
-	// the simpler way would probably be to give a back reference
-	// ill deal with it when i get to it
+		// turn around
+		isLeft = !isLeft;
+		if (isDown) SetDir(Vector2.Down);
+		else SetDir(Vector2.Up);
+		turn_Y = GlobalPosition.Y;
+	}
 
 }

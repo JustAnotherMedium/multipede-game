@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cd40ahak4uosa"]
 
+[ext_resource type="Script" uid="uid://cxkqn2r0el3t" path="res://Scripts/Blobstacle.cs" id="1_q3j18"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wose"]
 size = Vector2(16, 16)
 
@@ -7,6 +9,7 @@ size = Vector2(16, 16)
 collision_layer = 8
 collision_mask = 4
 input_pickable = false
+script = ExtResource("1_q3j18")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1438450864]
 shape = SubResource("RectangleShape2D_8wose")
