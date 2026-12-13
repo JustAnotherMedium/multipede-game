@@ -2,10 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bsagj20jow844" path="res://Scripts/CentipedeSegment.cs" id="1_kyket"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_8wose"]
-radius = 8.0
-height = 32.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wose"]
 size = Vector2(16, 16)
 
@@ -22,22 +18,6 @@ size = Vector2(12, 2)
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_kyket")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=576002141]
-rotation = 1.5707964
-scale = Vector2(1, 0.5)
-mesh = SubResource("CapsuleMesh_8wose")
-
-[node name="Polygon2D" type="Polygon2D" parent="MeshInstance2D" unique_id=85577606]
-position = Vector2(2.1855693e-07, 10)
-color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(-3.0000002, -5.9999995, -3.0000002, -8, -3.496911e-07, -16, 2.9999998, -8, 2.9999998, -6, -8.742278e-08, -4)
-
-[node name="Head" type="Polygon2D" parent="MeshInstance2D" unique_id=408251588]
-visible = false
-color = Color(1, 0, 0, 1)
-antialiased = true
-polygon = PackedVector2Array(-3.0000002, -5.9999995, -6, 5.2453663e-07, -6, -5.9999995, -3.059797e-07, -14, 6, -8.000001, 6, -5.2453663e-07, 2.9999998, -6.0000005, -2.6226832e-07, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1894876423]
 shape = SubResource("RectangleShape2D_8wose")
@@ -69,6 +49,18 @@ input_pickable = false
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_c5ay0")
 
-[node name="Debug Hitcheck viewer" type="Polygon2D" parent="." unique_id=595346642]
+[node name="MeshInstance2D" type="Polygon2D" parent="." unique_id=99986874]
+rotation = 1.5707964
+scale = Vector2(1, 0.5)
+polygon = PackedVector2Array(-6.9999995, 14.000001, -7.999999, 11.865793, -8, -12.249035, -7.0000005, -13.999999, -2.0000002, -16, 1.9999996, -16, 6.9999995, -14.000001, 7.9999995, -12.000001, 8, 11.999999, 7.0000005, 13.999999, 2.0000002, 16, -1.9999996, 16)
+
+[node name="Polygon2D" type="Polygon2D" parent="MeshInstance2D" unique_id=85577606]
+position = Vector2(2.1855693e-07, 10)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-3.0000002, -5.9999995, -3.0000002, -8, -3.496911e-07, -16, 2.9999998, -8, 2.9999998, -6, -8.742278e-08, -4)
+
+[node name="Head" type="Polygon2D" parent="MeshInstance2D" unique_id=408251588]
 visible = false
-polygon = PackedVector2Array(9, -8, 11, -8, 11, 8, 9, 8)
+color = Color(1, 0, 0, 1)
+antialiased = true
+polygon = PackedVector2Array(-3.0000002, -5.9999995, -6, 5.2453663e-07, -6, -5.9999995, -3.059797e-07, -14, 6, -8.000001, 6, -5.2453663e-07, 2.9999998, -6.0000005, -2.6226832e-07, -12)

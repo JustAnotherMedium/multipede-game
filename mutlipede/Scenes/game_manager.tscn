@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b1ltk7y0yxamv"]
+
+[ext_resource type="Script" uid="uid://b5p3jstddab3b" path="res://Scripts/GameManager.cs" id="1_oj352"]
+
+[node name="Game Manager" type="Control" unique_id=1762256704 node_paths=PackedStringArray("scoreLabel", "livesLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oj352")
+scoreLabel = NodePath("Panel/Score")
+livesLabel = NodePath("Panel/Lives")
+
+[node name="Panel" type="Control" parent="." unique_id=408983411]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 271.0
+offset_right = 376.0
+offset_bottom = 304.0
+
+[node name="Score" type="Label" parent="Panel" unique_id=2068651948]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 368.0
+offset_bottom = 28.0
+text = "Score: 0"
+
+[node name="Lives" type="Label" parent="Panel" unique_id=1833199780]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 368.0
+offset_bottom = 28.0
+text = "OOOOO"
+horizontal_alignment = 2

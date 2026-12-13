@@ -1,9 +1,13 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 public partial class Blobstacle : Area2D
 {
 	int health = 3;
+
+	[Export]
+	Array<Node2D> damageStates;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -14,7 +18,29 @@ public partial class Blobstacle : Area2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		
+		Array<Area2D> areas = GetOverlappingAreas();
+		foreach (Area2D a in areas)
+		{
+			if (a.CollisionLayer == 4) // Layer 3 is 4, this is probably because collision layers are stored as bits
+			{
+				a.QueueFree();
+				health -= 1;
+
+				if (health > 0)
+				{
+					for (int i = 1; i <= 3; i++)
+					{
+						if (i == health) damageStates[i - 1].Visible = true;
+						else damageStates[i - 1].Visible = false;
+					}
+				}
+				else 
+				{
+					GameManager.AddScore(10);
+					QueueFree();
+				}
+			}
+		}
 	}
 
 	public void SetProperPos(Vector2 globalPosition)

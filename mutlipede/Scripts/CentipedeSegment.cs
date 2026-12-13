@@ -34,6 +34,11 @@ public partial class CentipedeSegment : Area2D
 	Polygon2D headDeco; // This will be replaced with actual sprites later
 	private PackedScene blob = ResourceLoader.Load<PackedScene>("res://Scenes/blobstacle.tscn");
 
+	public void Init()
+	{
+		
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -170,13 +175,16 @@ public partial class CentipedeSegment : Area2D
 				GetParent().AddChild(b);
 				b.SetProperPos(GlobalPosition);
 
+				GameManager.AddScore(100);
+
+				front?.BackDead();
 				back?.FrontDead();
 				a.QueueFree();
 				QueueFree();
 			}
 		}
 
-		// This will be replaced with actual sprites later
+		// we do not have enough time for sprite work
 		headDeco.Visible = isHead;
 		
 	}
@@ -242,7 +250,8 @@ public partial class CentipedeSegment : Area2D
 	// You must carry on my legacy young one
 	protected void FrontDead()
 	{
-		GD.Print("Oh no");
+		// GD.Print("Oh no");
+		front = null;
 		isHead = true;
 
 		// turn around
@@ -251,5 +260,7 @@ public partial class CentipedeSegment : Area2D
 		else SetDir(Vector2.Up);
 		turn_Y = GlobalPosition.Y;
 	}
+
+	protected void BackDead() { back = null; }
 
 }
