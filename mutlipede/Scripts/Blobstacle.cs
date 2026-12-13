@@ -37,10 +37,12 @@ public partial class Blobstacle : Area2D
 						if (i == health) damageStates[i - 1].Visible = true;
 						else damageStates[i - 1].Visible = false;
 					}
+					SfxManager.HitSFX();
 				}
 				else 
 				{
 					GameManager.AddScore(10);
+					SfxManager.BoomSFX();
 					QueueFree();
 				}
 			}

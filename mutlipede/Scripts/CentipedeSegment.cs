@@ -6,20 +6,20 @@ using System.Collections.Generic;
 
 public partial class CentipedeSegment : Area2D
 {
-	[Export]
+	//[Export]
 	CentipedeSegment front; // The segment that is being followed, null if this is the head
-	[Export]
+	//[Export]
 	CentipedeSegment back; // the segment following, null if this is the tail
 
 	private float turn_Y = -8; // the y coordinate at which this body turned downwards to upwards
 	// it is set to negative 8 so that on instantiation (which happens outside of screen) it will automatically travel down to screenspace before working
 
 	// State machine
-	[Export]
+	//[Export]
 	private bool isHead = false;
 	private bool isDown = true;
 	private bool isLeft;
-	[Export]
+	//[Export]
 	private Vector2 currentDir; // This will only ever be the Vector2 constants Left, Right, Up, Down
 
 	// Checks
@@ -37,8 +37,8 @@ public partial class CentipedeSegment : Area2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		//SetDir(Vector2.Down);
-		SetDir(currentDir);
+		SetDir(Vector2.Down);
+		//SetDir(currentDir);
 
 		// This will be replaced with actual sprites later
 		headDeco = GetNode<Polygon2D>("MeshInstance2D/Head");
@@ -169,6 +169,7 @@ public partial class CentipedeSegment : Area2D
 				b.SetProperPos(GlobalPosition);
 
 				GameManager.AddScore(100);
+				SfxManager.BoomSFX();
 
 				front?.BackDead();
 				back?.FrontDead();
@@ -242,17 +243,17 @@ public partial class CentipedeSegment : Area2D
 
 		float frontX = front.GetX();
 		if (frontX == -1) return;
-		GD.Print(frontX - GlobalPosition.X);
+		//GD.Print(frontX - GlobalPosition.X);
 		if (currentDir == Vector2.Right && frontX - GlobalPosition.X != 16)
 		{
 			float difference = 16 - (frontX - GlobalPosition.X);
-			GD.Print("Correcting Right: " + difference);
+			//GD.Print("Correcting Right: " + difference);
 			GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
 		}
 		else if (currentDir == Vector2.Left && frontX - GlobalPosition.X != -16)
 		{
 			float difference = -16 - (frontX - GlobalPosition.X);
-			GD.Print("Correcting Left: " + difference);
+			//GD.Print("Correcting Left: " + difference);
 			GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
 		}
 		else return;

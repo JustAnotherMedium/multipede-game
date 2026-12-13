@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://cullxipqxsibe"]
 
 [ext_resource type="PackedScene" uid="uid://dg87w2lnv2jtk" path="res://Scenes/player.tscn" id="1_r0du0"]
+[ext_resource type="Script" uid="uid://cyolle1v1qwnp" path="res://Scripts/SfxManager.cs" id="2_fos0i"]
 [ext_resource type="PackedScene" uid="uid://cd40ahak4uosa" path="res://Scenes/blobstacle.tscn" id="2_uu6xs"]
+[ext_resource type="AudioStream" uid="uid://dy1go2jr3rmu7" path="res://SFX/Boom4.wav" id="3_03owx"]
 [ext_resource type="PackedScene" uid="uid://b1ltk7y0yxamv" path="res://Scenes/game_manager.tscn" id="4_cm0pq"]
+[ext_resource type="AudioStream" uid="uid://b2m28c3bqk54b" path="res://SFX/Pickup.wav" id="4_wkp8b"]
+[ext_resource type="AudioStream" uid="uid://bojm2oksw1330" path="res://SFX/Hit.wav" id="5_20pc6"]
 [ext_resource type="Script" uid="uid://c6x08hakqburi" path="res://Scripts/WaveManager.cs" id="5_fos0i"]
+[ext_resource type="AudioStream" uid="uid://yk72opivh55" path="res://SFX/Shoot.wav" id="6_5vvyt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfbqu"]
 size = Vector2(425, 20)
@@ -42,6 +47,15 @@ shape = SubResource("RectangleShape2D_8jx7v")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="BordersDetectable" unique_id=1722140031]
 position = Vector2(394, 150.53125)
 shape = SubResource("RectangleShape2D_8jx7v")
+
+[node name="SFX Manager" type="AudioStreamPlayer2D" parent="." unique_id=1066752262]
+script = ExtResource("2_fos0i")
+boom = ExtResource("3_03owx")
+score = ExtResource("4_wkp8b")
+hit = ExtResource("5_20pc6")
+shoot = ExtResource("6_5vvyt")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="SFX Manager" unique_id=613858294]
 
 [node name="Game Manager" parent="." unique_id=1762256704 instance=ExtResource("4_cm0pq")]
 anchors_preset = 0

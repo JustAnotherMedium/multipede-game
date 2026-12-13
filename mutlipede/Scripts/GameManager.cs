@@ -23,6 +23,7 @@ public partial class GameManager : Control
 	{
 		score += add;
 		instance.scoreLabel.Text = "Score: " + score;
+		SfxManager.ScoreSFX();
 	}
 
 	

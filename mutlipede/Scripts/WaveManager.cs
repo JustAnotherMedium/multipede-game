@@ -6,12 +6,12 @@ public partial class WaveManager : Node
 
 	private PackedScene centipedeS = ResourceLoader.Load<PackedScene>("res://Scenes/centipede_segment.tscn");
 
-	private const int LENGTH = 3;
+	private const int LENGTH = 8;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		//SpawnCentipedes(1);
+		SpawnCentipedes(11);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -33,6 +33,7 @@ public partial class WaveManager : Node
 			AddChild(front);
 			front.GlobalPosition = new Vector2(spawnPosX, -8);
 			front.IsHead();
+			front.SetFront(null);
 			
 			bool left = Mathf.RoundToInt(GD.RandRange(0, 1)) == 0;
 			front.HorzDir(left);

@@ -29,6 +29,8 @@ public partial class Player : Area2D
 			canShoot = false;
 			shootCooldown.Start();
 
+			SfxManager.ShootSFX();
+
 			Bullet b = bullet.Instantiate<Bullet>();
 			GetParent().AddChild(b);
 			b.GlobalPosition = GlobalPosition;

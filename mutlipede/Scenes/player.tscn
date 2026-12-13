@@ -28,6 +28,6 @@ color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(-6, -4, -7, -4, -7, -2, -6, -1, -5, -2)
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1467774981]
-wait_time = 0.1
+wait_time = 0.08
 
 [connection signal="timeout" from="ShootCooldown" to="." method="OnShootCooldownTimeout"]
