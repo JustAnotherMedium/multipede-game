@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cullxipqxsibe"]
 
-[ext_resource type="PackedScene" uid="uid://bwndj60vt33mj" path="res://Scenes/centipede_segment.tscn" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://dg87w2lnv2jtk" path="res://Scenes/player.tscn" id="1_r0du0"]
 [ext_resource type="PackedScene" uid="uid://cd40ahak4uosa" path="res://Scenes/blobstacle.tscn" id="2_uu6xs"]
 [ext_resource type="PackedScene" uid="uid://b1ltk7y0yxamv" path="res://Scenes/game_manager.tscn" id="4_cm0pq"]
+[ext_resource type="Script" uid="uid://c6x08hakqburi" path="res://Scripts/WaveManager.cs" id="5_fos0i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfbqu"]
 size = Vector2(425, 20)
@@ -43,20 +43,6 @@ shape = SubResource("RectangleShape2D_8jx7v")
 position = Vector2(394, 150.53125)
 shape = SubResource("RectangleShape2D_8jx7v")
 
-[node name="Centipede Segment" parent="." unique_id=269138766 node_paths=PackedStringArray("back") instance=ExtResource("1_glv2v")]
-position = Vector2(60, 86)
-back = NodePath("../Centipede Segment2")
-isHead = true
-
-[node name="Centipede Segment2" parent="." unique_id=1150311044 node_paths=PackedStringArray("front", "back") instance=ExtResource("1_glv2v")]
-position = Vector2(44, 86)
-front = NodePath("../Centipede Segment")
-back = NodePath("../Centipede Segment3")
-
-[node name="Centipede Segment3" parent="." unique_id=1319832470 node_paths=PackedStringArray("front") instance=ExtResource("1_glv2v")]
-position = Vector2(28, 86)
-front = NodePath("../Centipede Segment2")
-
 [node name="Game Manager" parent="." unique_id=1762256704 instance=ExtResource("4_cm0pq")]
 anchors_preset = 0
 anchor_right = 0.0
@@ -66,3 +52,6 @@ grow_vertical = 1
 
 [node name="Blobstacle" parent="." unique_id=850057477 instance=ExtResource("2_uu6xs")]
 position = Vector2(114, 177)
+
+[node name="Wave Manager" type="Node" parent="." unique_id=727216348]
+script = ExtResource("5_fos0i")

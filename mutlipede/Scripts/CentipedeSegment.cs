@@ -6,18 +6,16 @@ using System.Collections.Generic;
 
 public partial class CentipedeSegment : Area2D
 {
-	[Export]
 	CentipedeSegment front; // The segment that is being followed, null if this is the head
-	[Export]
 	CentipedeSegment back; // the segment following, null if this is the tail
 
-	private float turn_Y; // the y coordinate at which this body turned downwards to upwards
+	private float turn_Y = -8; // the y coordinate at which this body turned downwards to upwards
+	// it is set to negative 8 so that on instantiation (which happens outside of screen) it will automatically travel down to screenspace before working
 
 	// State machine
-	[Export]
 	private bool isHead = false;
 	private bool isDown = true;
-	private bool isLeft = false;
+	private bool isLeft;
 	private Vector2 currentDir; // This will only ever be the Vector2 constants Left, Right, Up, Down
 
 	// Checks
@@ -25,8 +23,6 @@ public partial class CentipedeSegment : Area2D
 	private Area2D leftCheck;
 	private Area2D rightCheck;
 	// Clipping with borders causes many pathfinding issues, this is the fix for that
-	private Vector2 POS_LIMIT_MIN = new Vector2(8, 8);
-	private Vector2 POS_LIMIT_MAX = new Vector2(376, 264);
 
 	private const float SPEED = 100; // This will be kept somewhere else later, for changing speeds
 	private const float MIN_VERT_TRAVEL = 16; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
@@ -34,15 +30,10 @@ public partial class CentipedeSegment : Area2D
 	Polygon2D headDeco; // This will be replaced with actual sprites later
 	private PackedScene blob = ResourceLoader.Load<PackedScene>("res://Scenes/blobstacle.tscn");
 
-	public void Init()
-	{
-		
-	}
-
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		SetDir(Vector2.Right);
+		SetDir(Vector2.Down);
 
 		// This will be replaced with actual sprites later
 		headDeco = GetNode<Polygon2D>("MeshInstance2D/Head");
@@ -76,10 +67,6 @@ public partial class CentipedeSegment : Area2D
 		
 		GlobalPosition += currentDir * Mathf.Floor(SPEED * (float) delta);
 
-		Vector2 newPos = GlobalPosition.Max(POS_LIMIT_MIN);
-		newPos = newPos.Min(POS_LIMIT_MAX);
-		GlobalPosition = newPos;
-
 		// Checks if going left or right and hitting a wall, switches horizontal heading and turns up or down
 		if (currentDir == Vector2.Left || currentDir == Vector2.Right)
 		{
@@ -93,6 +80,7 @@ public partial class CentipedeSegment : Area2D
 			}
 			else
 			{
+				MatchY();
 				CorrectX();
 			}
 		}
@@ -146,7 +134,7 @@ public partial class CentipedeSegment : Area2D
 
 			// Screenborders have hitboxes on layer 1
 			// this part checks for that, and turns to make sure the centipede never leaves screen
-			if (frontCheck.HasOverlappingAreas())
+			if (frontCheck.HasOverlappingAreas() && GlobalPosition.Y > 0)
 			{
 				Array<Area2D> areas = frontCheck.GetOverlappingAreas();
 				foreach (Area2D a in areas)
@@ -222,8 +210,9 @@ public partial class CentipedeSegment : Area2D
 	private void MatchY()
 	{
 		if(isHead || front == null) return;
+		if (front.GetY() == -1 || GlobalPosition.Y == front.GlobalPosition.Y) return;
 
-		GlobalPosition = new Vector2(GlobalPosition.X, front.GlobalPosition.Y);
+		GlobalPosition = new Vector2(GlobalPosition.X, front.GetY());
 	}
 
 	private void CorrectX()
@@ -240,12 +229,21 @@ public partial class CentipedeSegment : Area2D
 		}
 	}
 
+	protected float GetY()
+	{
+		// we dont want to do this while turning
+		if (currentDir == Vector2.Up || currentDir == Vector2.Down) { return -1; }
+		return GlobalPosition.Y;
+	}
+
 	protected float GetX()
 	{
 		// we dont want to do this while turning
 		if (currentDir == Vector2.Up || currentDir == Vector2.Down) { return -1; }
 		return GlobalPosition.X;
 	}
+
+	protected bool GetLeft() { return isLeft; }
 
 	// You must carry on my legacy young one
 	protected void FrontDead()
@@ -263,4 +261,8 @@ public partial class CentipedeSegment : Area2D
 
 	protected void BackDead() { back = null; }
 
+	public void SetFront(CentipedeSegment f) { front = f; }
+	public void SetBack(CentipedeSegment b) { back = b; }
+	public void IsHead() { isHead = true; }
+	public void HorzDir(bool dir) { isLeft = dir; }
 }
