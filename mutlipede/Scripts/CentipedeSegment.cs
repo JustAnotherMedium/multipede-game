@@ -24,7 +24,7 @@ public partial class CentipedeSegment : Area2D
 	private Area2D rightCheck;
 	// Clipping with borders causes many pathfinding issues, this is the fix for that
 	private Vector2 POS_LIMIT_MIN = new Vector2(8, 8);
-	private Vector2 POS_LIMIT_MAX = new Vector2(632, 472);
+	private Vector2 POS_LIMIT_MAX = new Vector2(376, 264);
 
 	private const float SPEED = 100; // This will be kept somewhere else later, for changing speeds
 	private const float MIN_VERT_TRAVEL = 16; // Minimum amount of time the body must travel vertically before it can start attempting to turn again
@@ -218,5 +218,12 @@ public partial class CentipedeSegment : Area2D
 		if (currentDir == Vector2.Up || currentDir == Vector2.Down) { return -1; }
 		return GlobalPosition.X;
 	}
+
+	protected void CheckExist() {}
+	// Since QueueFree wont make this reference null this is to check if the front segment exists or has been deleted
+	// Calling this on something that doesnt exist should cause an error, which I will catch
+
+	// the simpler way would probably be to give a back reference
+	// ill deal with it when i get to it
 
 }

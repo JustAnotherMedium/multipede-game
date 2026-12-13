@@ -13,7 +13,7 @@ size = Vector2(20, 305)
 [node name="Base" type="Node2D" unique_id=783479072]
 
 [node name="Player" parent="." unique_id=1711262065 instance=ExtResource("1_r0du0")]
-position = Vector2(131, 247)
+position = Vector2(245, 223)
 
 [node name="BordersDetectable" type="Area2D" parent="." unique_id=427711437]
 collision_mask = 31
@@ -44,13 +44,13 @@ position = Vector2(76, 39)
 position = Vector2(125, 138)
 
 [node name="Blobstacle4" parent="." unique_id=2079480390 instance=ExtResource("2_uu6xs")]
-position = Vector2(8, 264)
+position = Vector2(75, 236)
 
 [node name="Blobstacle5" parent="." unique_id=874473381 instance=ExtResource("2_uu6xs")]
 position = Vector2(82, 109)
 
 [node name="Blobstacle7" parent="." unique_id=1097587906 instance=ExtResource("2_uu6xs")]
-position = Vector2(8, 232)
+position = Vector2(132, 235)
 
 [node name="Blobstacle8" parent="." unique_id=148984399 instance=ExtResource("2_uu6xs")]
 position = Vector2(252, 164)
