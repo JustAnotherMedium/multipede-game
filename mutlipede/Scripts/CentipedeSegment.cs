@@ -6,16 +6,20 @@ using System.Collections.Generic;
 
 public partial class CentipedeSegment : Area2D
 {
+	[Export]
 	CentipedeSegment front; // The segment that is being followed, null if this is the head
+	[Export]
 	CentipedeSegment back; // the segment following, null if this is the tail
 
 	private float turn_Y = -8; // the y coordinate at which this body turned downwards to upwards
 	// it is set to negative 8 so that on instantiation (which happens outside of screen) it will automatically travel down to screenspace before working
 
 	// State machine
+	[Export]
 	private bool isHead = false;
 	private bool isDown = true;
 	private bool isLeft;
+	[Export]
 	private Vector2 currentDir; // This will only ever be the Vector2 constants Left, Right, Up, Down
 
 	// Checks
@@ -33,7 +37,8 @@ public partial class CentipedeSegment : Area2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		SetDir(Vector2.Down);
+		//SetDir(Vector2.Down);
+		SetDir(currentDir);
 
 		// This will be replaced with actual sprites later
 		headDeco = GetNode<Polygon2D>("MeshInstance2D/Head");
@@ -215,6 +220,7 @@ public partial class CentipedeSegment : Area2D
 		GlobalPosition = new Vector2(GlobalPosition.X, front.GetY());
 	}
 
+	/* // buggy
 	private void CorrectX()
 	{
 		if (isHead) { return; }
@@ -227,27 +233,30 @@ public partial class CentipedeSegment : Area2D
 			if (currentDir == Vector2.Right) GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
 			else if (currentDir == Vector2.Left) GlobalPosition = new Vector2(GlobalPosition.X + difference, GlobalPosition.Y);
 		}
-	}
+	}*/
 
-	/* // tried fixing some issues here but it caused more bugs
+	// this other method works now
 	private void CorrectX()
 	{
 		if (isHead) return;
 
 		float frontX = front.GetX();
 		if (frontX == -1) return;
+		GD.Print(frontX - GlobalPosition.X);
 		if (currentDir == Vector2.Right && frontX - GlobalPosition.X != 16)
 		{
-			float difference = 16 - frontX - GlobalPosition.X;
+			float difference = 16 - (frontX - GlobalPosition.X);
+			GD.Print("Correcting Right: " + difference);
 			GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
 		}
 		else if (currentDir == Vector2.Left && frontX - GlobalPosition.X != -16)
 		{
-			float difference = 16 - frontX - GlobalPosition.X;
-			GlobalPosition = new Vector2(GlobalPosition.X + difference, GlobalPosition.Y);
+			float difference = -16 - (frontX - GlobalPosition.X);
+			GD.Print("Correcting Left: " + difference);
+			GlobalPosition = new Vector2(GlobalPosition.X - difference, GlobalPosition.Y);
 		}
 		else return;
-	}*/
+	}
 
 	protected float GetY()
 	{
@@ -285,4 +294,8 @@ public partial class CentipedeSegment : Area2D
 	public void SetBack(CentipedeSegment b) { back = b; }
 	public void IsHead() { isHead = true; }
 	public void HorzDir(bool dir) { isLeft = dir; }
+
+	private int num;
+	public void setNum(int n) { num = n; }
+	public int getNum() { return num; }
 }
