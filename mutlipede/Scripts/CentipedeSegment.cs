@@ -168,9 +168,10 @@ public partial class CentipedeSegment : Area2D
 			{
 				Blobstacle b = blob.Instantiate<Blobstacle>();
 				GetParent().AddChild(b);
-				b.GlobalPosition = GlobalPosition;
+				b.SetProperPos(GlobalPosition);
 
 				back?.FrontDead();
+				a.QueueFree();
 				QueueFree();
 			}
 		}

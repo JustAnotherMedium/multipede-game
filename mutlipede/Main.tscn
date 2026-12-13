@@ -35,10 +35,10 @@ position = Vector2(394, 152.5)
 shape = SubResource("RectangleShape2D_8jx7v")
 
 [node name="Blobstacle" parent="." unique_id=850057477 instance=ExtResource("2_uu6xs")]
-position = Vector2(8, 200)
+position = Vector2(8, 8)
 
 [node name="Blobstacle2" parent="." unique_id=877436601 instance=ExtResource("2_uu6xs")]
-position = Vector2(76, 39)
+position = Vector2(24, 24)
 
 [node name="Blobstacle3" parent="." unique_id=2117529807 instance=ExtResource("2_uu6xs")]
 position = Vector2(125, 138)
